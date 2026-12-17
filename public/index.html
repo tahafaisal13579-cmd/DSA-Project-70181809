@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSA Visual Lab — Learn Data Structures Visually</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <div class="brand"><span class="logo">◆</span> DSA Visual Lab</div>
+  <nav>
+    <button class="nav-btn active" data-view="home">🏠 Home</button>
+    <button class="nav-btn" data-view="basics">🌱 Tree Basics</button>
+    <button class="nav-btn" data-view="tree">🌳 BST &amp; AVL Trees</button>
+    <button class="nav-btn" data-view="stackqueue">📚 Stack &amp; Queue</button>
+    <button class="nav-btn" data-view="list">🔗 Linked List</button>
+  </nav>
+  <div class="speed-box">
+    <div class="backend-pill" id="backendPill">● Connecting…</div>
+    <label>Speed <b id="speedLabel">5</b></label>
+    <input type="range" id="speed" min="1" max="10" value="5">
+    <button id="stopBtn" class="btn danger full">■ Stop</button>
+  </div>
+</aside>
+
+<main>
+
+<div class="banner" id="backendBanner">
+  <b>The C++ backend is not running.</b>
+  Open a terminal in the project folder, run <code>server.exe</code>, then open
+  <a href="http://localhost:8080">http://localhost:8080</a> in your browser.
+</div>
+
+<!-- ================= HOME ================= -->
+<section id="home" class="view active">
+  <div class="hero">
+    <h1>Learn Data Structures by <span>seeing</span> them.</h1>
+    <p>Every data structure in this lab is written in <b>C++</b>. When you press a button, the C++ backend runs the
+       real algorithm and the page animates each step, with a live explanation, the C++ code and the time complexity.</p>
+    <button class="btn light" data-view="basics">Start with Tree Basics →</button>
+  </div>
+
+  <div class="cards">
+    <button class="card" data-view="basics"><div class="ic">🌱</div><h3>Tree Basics</h3>
+      <p>Root, node, edge, parent, child, leaf, depth, height and more. Click a node and see each term on a real tree.</p></button>
+    <button class="card" data-view="tree"><div class="ic">🌳</div><h3>BST &amp; AVL Trees</h3>
+      <p>Insert, delete, search and traverse. Watch AVL rotations (LL, RR, LR, RL) balance the tree live.</p></button>
+    <button class="card" data-view="stackqueue"><div class="ic">📚</div><h3>Stack &amp; Queue</h3>
+      <p>An array stack and a circular-array queue. See LIFO, FIFO, overflow, underflow and wrap-around.</p></button>
+    <button class="card" data-view="list"><div class="ic">🔗</div><h3>Linked List</h3>
+      <p>Real <code>node*</code> pointers: insert at head, tail or index, delete, search and reverse.</p></button>
+  </div>
+
+  <div class="panel how">
+    <h3>How this lab works</h3>
+    <div class="flow">
+      <div class="flow-box"><b>1. You click</b><span>e.g. Insert 25</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box"><b>2. Browser asks C++</b><span>GET /api/tree/insert?v=25</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box"><b>3. C++ runs the algorithm</b><span>records every step as JSON</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box"><b>4. Page animates</b><span>one step at a time</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TREE BASICS ================= -->
+<section id="basics" class="view">
+  <header class="view-head">
+    <h1>🌱 Tree Basics: the language of trees</h1>
+    <p>A <b>tree</b> is a hierarchical data structure made of <b>nodes</b> connected by <b>edges</b>, like a family tree
+       or the folders on your computer. <b>Click any node</b> to select it, then <b>click a term</b> to see it highlighted.</p>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn primary lock" id="basicsSample">Load sample tree</button>
+    <button class="btn lock" id="basicsRandom">🎲 Random tree</button>
+    <span class="hint-inline">This is the same tree as the BST &amp; AVL page, stored in the C++ backend.</span>
+  </div>
+
+  <div class="basics-grid">
+    <div class="stage">
+      <canvas id="basicsCanvas"></canvas>
+      <div class="stats" id="basicsStats"></div>
+    </div>
+    <div class="panel node-card">
+      <h3>Selected node</h3>
+      <div class="big-val" id="selVal">—</div>
+      <table class="props" id="selProps"></table>
+      <p class="note">Click a row to see that term on the tree.</p>
+    </div>
+  </div>
+
+  <div class="panel explain" id="termExplain">
+    <div class="explain-title" id="explainTitle">Node</div>
+    <div class="explain-def" id="explainDef"></div>
+    <div class="explain-ex" id="explainEx"></div>
+  </div>
+
+  <h2 class="sub">Tree vocabulary: click a term</h2>
+  <div class="terms" id="terms"></div>
+
+  <div class="panels two">
+    <div class="panel theory">
+      <h3>Binary tree facts</h3>
+      <ul>
+        <li>In a <b>binary tree</b> every node has <b>at most 2 children</b> (left and right).</li>
+        <li>A tree with <b>n</b> nodes always has <b>n − 1</b> edges.</li>
+        <li>Level <b>L</b> can hold at most <b>2<sup>L</sup></b> nodes (root is level 0).</li>
+        <li>A binary tree of height <b>h</b> has at most <b>2<sup>h+1</sup> − 1</b> nodes.</li>
+        <li>Minimum height for n nodes is <b>⌊log₂ n⌋</b>. That is why balanced trees are fast.</li>
+      </ul>
+    </div>
+    <div class="panel theory">
+      <h3>Types of binary trees</h3>
+      <ul>
+        <li><b>Full:</b> every node has 0 or 2 children.</li>
+        <li><b>Complete:</b> all levels full except maybe the last, filled from the left.</li>
+        <li><b>Perfect:</b> all internal nodes have 2 children and all leaves are on the same level.</li>
+        <li><b>Skewed:</b> every node has only one child, so it looks like a linked list.</li>
+        <li><b>BST:</b> left subtree &lt; node &lt; right subtree. <b>AVL:</b> a BST that stays balanced.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TREES ================= -->
+<section id="tree" class="view">
+  <header class="view-head">
+    <h1>🌳 Binary Search Tree &amp; AVL Tree</h1>
+    <p>A BST keeps smaller values on the left and larger on the right. An AVL tree is a BST that keeps itself
+       balanced: whenever a node's balance factor (left height − right height) goes beyond ±1, it rotates.</p>
+  </header>
+
+  <div class="toolbar">
+    <select id="treeMode" class="lock" title="Tree type">
+      <option value="avl">AVL Tree (self-balancing)</option>
+      <option value="bst">Plain BST (no balancing)</option>
+    </select>
+    <input id="treeVal" type="number" placeholder="Value">
+    <button class="btn primary lock" data-tree="insert">Insert</button>
+    <button class="btn lock" data-tree="delete">Delete</button>
+    <button class="btn lock" data-tree="search">Search</button>
+    <span class="sep"></span>
+    <button class="btn lock" data-tree="inorder">Inorder</button>
+    <button class="btn lock" data-tree="preorder">Preorder</button>
+    <button class="btn lock" data-tree="postorder">Postorder</button>
+    <button class="btn lock" data-tree="levelorder">Level order</button>
+    <span class="sep"></span>
+    <button class="btn lock" data-tree="random">🎲 Random</button>
+    <button class="btn lock" data-tree="clear">Clear</button>
+  </div>
+
+  <div class="stage">
+    <canvas id="treeCanvas"></canvas>
+    <div class="stats" id="treeStats"></div>
+    <div class="legend">
+      <span><i style="background:#e8dcc4"></i>Node</span>
+      <span><i style="background:#d9a441"></i>Visiting</span>
+      <span><i style="background:#b08968"></i>New</span>
+      <span><i style="background:#8fb573"></i>Found</span>
+      <span><i style="background:#c8553d"></i>Delete / Unbalanced</span>
+    </div>
+  </div>
+
+  <div class="panels">
+    <div class="panel">
+      <h3>Output</h3>
+      <div class="output" id="treeOut">—</div>
+      <h3>Step log</h3>
+      <ul class="log" id="treeLog"></ul>
+    </div>
+    <div class="panel">
+      <h3>C++ code <span class="file-tag">tree.h</span></h3>
+      <pre class="code" id="treeCode">Choose an operation to see the C++ code behind it.</pre>
+    </div>
+    <div class="panel theory">
+      <h3>Concept</h3>
+      <ul>
+        <li><b>BST rule:</b> left subtree &lt; node &lt; right subtree.</li>
+        <li><b>Balance factor</b> = height(left) − height(right). AVL allows only −1, 0, +1.</li>
+        <li><b>Rotations:</b> LL → right rotate, RR → left rotate, LR → left then right, RL → right then left.</li>
+        <li>Try inserting <code>10, 20, 30</code> in BST mode vs AVL mode and compare.</li>
+      </ul>
+      <h3>Complexity</h3>
+      <table>
+        <tr><th>Operation</th><th>BST (avg)</th><th>BST (worst)</th><th>AVL</th></tr>
+        <tr><td>Search</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+        <tr><td>Insert</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+        <tr><td>Delete</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+        <tr><td>Traversal</td><td colspan="3">O(n)</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK & QUEUE ================= -->
+<section id="stackqueue" class="view">
+  <header class="view-head">
+    <h1>📚 Stack &amp; Queue</h1>
+    <p>A <b>Stack</b> is LIFO (Last In, First Out), like a pile of plates. A <b>Queue</b> is FIFO
+       (First In, First Out), like a line at a ticket counter. Both are arrays of size 8 in C++.</p>
+  </header>
+
+  <div class="toolbar">
+    <input id="sqVal" type="number" placeholder="Value (blank = random)">
+    <span class="sep"></span>
+    <b class="tb-title">Stack:</b>
+    <button class="btn primary lock" data-sq="push">Push</button>
+    <button class="btn lock" data-sq="pop">Pop</button>
+    <button class="btn lock" data-sq="peek">Peek</button>
+    <span class="sep"></span>
+    <b class="tb-title">Queue:</b>
+    <button class="btn primary lock" data-sq="enqueue">Enqueue</button>
+    <button class="btn lock" data-sq="dequeue">Dequeue</button>
+    <button class="btn lock" data-sq="front">Front</button>
+    <span class="sep"></span>
+    <button class="btn lock" data-sq="clear">Clear both</button>
+  </div>
+
+  <div class="sq-grid">
+    <div class="panel">
+      <h3>Stack (LIFO) <span class="file-tag" id="stackInfo">top = -1</span></h3>
+      <div class="stack-box" id="stackBox"></div>
+      <pre class="code small">int stackArr[CAPACITY];
+int top = -1;
+
+void push(int value) {
+    top++;
+    stackArr[top] = value;
+}
+int pop() {
+    int value = stackArr[top];
+    top--;
+    return value;
+}</pre>
+    </div>
+    <div class="panel">
+      <h3>Queue (FIFO) <span class="file-tag" id="queueInfo"></span></h3>
+      <div class="queue-box" id="queueBox"></div>
+      <div class="raw-title">Inside C++: the circular array <code>arr[8]</code></div>
+      <div class="raw" id="queueRaw"></div>
+      <pre class="code small">void enqueue(int value) {
+    rear = (rear + 1) % CAPACITY;   // wrap around
+    queueArr[rear] = value;
+    queueCount++;
+}
+int dequeue() {
+    int value = queueArr[front];
+    front = (front + 1) % CAPACITY; // wrap around
+    queueCount--;
+    return value;
+}</pre>
+      <h3>Step log</h3>
+      <ul class="log" id="sqLog"></ul>
+    </div>
+  </div>
+  <div class="panel theory mt">
+    <h3>Real-world uses</h3>
+    <ul>
+      <li><b>Stack:</b> undo/redo, browser back button, function call stack, balanced brackets, recursion.</li>
+      <li><b>Queue:</b> printer jobs, CPU scheduling, call-center waiting lines, level-order tree traversal.</li>
+      <li>All operations (push, pop, enqueue, dequeue, peek) run in <b>O(1)</b> time.</li>
+      <li>A <b>circular</b> queue reuses empty slots at the start of the array, so space is never wasted.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= LINKED LIST ================= -->
+<section id="list" class="view">
+  <header class="view-head">
+    <h1>🔗 Singly Linked List</h1>
+    <p>Each node stores a value and a pointer to the next node. There is no index-based access: to reach a node,
+       you must walk from the HEAD. That is why search is O(n), but inserting at the head is O(1).</p>
+  </header>
+
+  <div class="toolbar">
+    <input id="llVal" type="number" placeholder="Value">
+    <input id="llIdx" type="number" min="0" placeholder="Index" class="narrow">
+    <button class="btn primary lock" data-ll="head">Insert head</button>
+    <button class="btn primary lock" data-ll="tail">Insert tail</button>
+    <button class="btn lock" data-ll="at">Insert at index</button>
+    <span class="sep"></span>
+    <button class="btn lock" data-ll="delete">Delete value</button>
+    <button class="btn lock" data-ll="search">Search</button>
+    <button class="btn lock" data-ll="reverse">Reverse</button>
+    <button class="btn lock" data-ll="clear">Clear</button>
+  </div>
+
+  <div class="stage"><div class="ll-box" id="llBox"></div></div>
+
+  <div class="panels">
+    <div class="panel">
+      <h3>Step log</h3>
+      <ul class="log" id="llLog"></ul>
+    </div>
+    <div class="panel">
+      <h3>C++ code <span class="file-tag">linked_list.h</span></h3>
+      <pre class="code" id="llCode">Choose an operation to see the C++ code behind it.</pre>
+    </div>
+    <div class="panel theory">
+      <h3>Complexity</h3>
+      <table>
+        <tr><th>Operation</th><th>Time</th></tr>
+        <tr><td>Insert at head</td><td>O(1)</td></tr>
+        <tr><td>Insert at tail (no tail pointer)</td><td>O(n)</td></tr>
+        <tr><td>Insert at index</td><td>O(n)</td></tr>
+        <tr><td>Delete / Search</td><td>O(n)</td></tr>
+        <tr><td>Reverse</td><td>O(n)</td></tr>
+      </table>
+      <p class="note">Array vs list: arrays give O(1) access by index; linked lists give cheap insert/delete without shifting.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
